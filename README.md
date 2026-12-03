@@ -48,7 +48,8 @@ database, login, dan penyimpanan gambar/PDF yang diunggah admin.
    (mis. `https://username.github.io/smart-academy/`). Ini dipakai untuk tautan reset kata sandi.
 6. **Buat akun admin**: Authentication > Users > **Add user** > isi email dan kata sandi
    (centang *Auto Confirm User*). Lalu buka `supabase/make_admin.sql`, ganti emailnya, dan Run.
-7. **Project Settings > API**: salin **Project URL** dan kunci **anon public**.
+7. **Project Settings > API Keys**: salin **Project URL** dan **Publishable key** (`sb_publishable_...`).
+   File `js/config.js` di paket ini sudah berisi nilai proyek Smart Academy; ganti hanya jika memakai proyek lain.
 
 ## B. Hubungkan aplikasi
 
@@ -57,12 +58,12 @@ Edit `js/config.js`:
 ```js
 window.SA_CONFIG = {
   SUPABASE_URL: "https://xxxxxxxx.supabase.co",
-  SUPABASE_ANON_KEY: "eyJ..."
+  SUPABASE_ANON_KEY: "sb_publishable_..."
 };
 ```
 
-Kunci **anon** memang dirancang publik; data dilindungi aturan RLS di `schema.sql`.
-**Jangan pernah** memasukkan kunci `service_role` ke repo.
+Kunci **publishable** (atau kunci lama `anon`) memang dirancang publik; data dilindungi aturan RLS di `schema.sql`.
+**Jangan pernah** memasukkan kunci `sb_secret_...` atau `service_role` ke repo.
 
 ## C. Upload ke GitHub dan aktifkan Pages
 
